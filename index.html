@@ -9,16 +9,18 @@
     <script src="script.js" defer></script>
   </head>
   <body class="bg-amber-50">
-    <div id="split" class="h-screen p-8 grid grid-cols-[75fr_auto_25fr]">
+    <!-- Phones: one column, timer on top. md (768px+): slides | drag bar | timer.
+         The drag bar sets --slides / --timer; the defaults are 75/25. -->
+    <div id="split" class="min-h-screen p-4 flex flex-col gap-10 md:h-screen md:p-6 md:gap-0 md:grid md:grid-cols-[var(--slides,75fr)_auto_var(--timer,25fr)]">
 
       <!-- IFRAME -->
       <!-- Keeps the slide 16:9 and as large as fits, so Google doesn't letterbox it in black -->
-      <div class="min-w-0 flex items-start justify-center [container-type:size]">
+      <div class="min-w-0 flex items-start justify-center md:[container-type:size]">
         <iframe
           id="slides"
           src="https://docs.google.com/presentation/d/e/2PACX-1vTxDiHXKldft_izk5fu_yd64esDw_RV2yGy2xiOJfcNvYGP_woj7Ghe9g5G7ius7R4IT9XQu0s2kHNx/pubembed?start=false&loop=true&delayms=30000&rm=minimal"
           frameborder="0" allowfullscreen="true"
-          class="aspect-video w-[min(100cqw,100cqh*16/9)]"
+          class="aspect-video w-full md:w-[min(100cqw,100cqh*16/9)]"
           ></iframe>
       </div>
 
@@ -30,16 +32,16 @@
         aria-label="Resize slides and timer"
         tabindex="0"
         title="Drag to resize · double-click to reset"
-        class="group w-4 cursor-col-resize touch-none select-none flex items-center justify-center outline-none"
+        class="group hidden md:flex w-4 cursor-col-resize touch-none select-none items-center justify-center outline-none"
       >
         <div class="w-1 h-16 rounded-full bg-slate-300 group-hover:bg-slate-500 group-focus-visible:bg-blue-500"></div>
       </div>
 
       <!-- TIMER -->
-      <div class="min-w-0 pt-12 px-6 ">
+      <div class="min-w-0 order-first md:order-none md:pt-12 md:px-6 m-4">
         <!-- Click the minutes or seconds to edit them (only while the timer isn't running) -->
         <!-- Progress ring: drains as time runs down. Digits scale with the ring's width (cqw). -->
-        <div class="relative mx-auto w-full max-w-72 aspect-square flex items-center justify-center [container-type:inline-size]">
+        <div class="relative mx-auto w-full max-w-56 md:max-w-72 aspect-square flex items-center justify-center [container-type:inline-size]">
           <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
             <circle cx="50" cy="50" r="45" fill="none" stroke-width="5" class="stroke-stone-200" />
             <circle
