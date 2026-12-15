@@ -30,6 +30,16 @@ function fieldsMs() {
   return (m * 60 + s) * 1000;
 }
 
+const ring = /** @type {SVGCircleElement | null} */ (document.querySelector("#ring"));
+
+/** Fill the progress ring. 1 = full, 0 = empty. @param {number} fraction */
+function setRing(fraction) {
+  if (!ring) return;
+  const f = Math.min(1, Math.max(0, fraction));
+  ring.style.strokeDashoffset = String(100 * (1 - f));
+  ring.style.opacity = f > 0 ? "1" : "0"; // hide the leftover round-cap dot at 0
+}
+
 /** @param {boolean} editable */
 function setEditable(editable) {
   minutesInput.readOnly = !editable;
@@ -39,6 +49,7 @@ function setEditable(editable) {
 function tick() {
   const remaining = endTime - Date.now();
   showTime(remaining);
+  setRing(setMs > 0 ? remaining / setMs : 0);
   if (remaining <= 0) {
     stopInterval();
     pausedRemaining = null;
@@ -143,6 +154,7 @@ resetButton.addEventListener("click", () => {
   pausedRemaining = null;
   setEditable(true);
   showTime(setMs);
+  setRing(1);
 });
 
 for (const field of [minutesInput, secondsInput]) {
@@ -152,6 +164,7 @@ for (const field of [minutesInput, secondsInput]) {
   field.addEventListener("input", () => {
     field.value = field.value.replace(/\D/g, ""); // digits only
     pausedRemaining = null; // editing a paused timer starts fresh from the new value
+    setRing(1);
   });
   // Tidy up when leaving a field: pad seconds, roll 90s over to 1:30.
   field.addEventListener("blur", () => {
@@ -184,6 +197,7 @@ for (const field of [minutesInput, secondsInput]) {
       const totalSec = raw < 0 && field === minutesInput ? fieldsMs() / 1000 : Math.min(99 * 60 + 59, Math.max(0, raw));
       showTime(totalSec * 1000);
       pausedRemaining = null; // same as typing: a paused timer starts fresh from the new value
+      setRing(1);
       field.setSelectionRange(field.value.length, field.value.length); // cursor at the end, no highlight
     }
   });
@@ -204,7 +218,9 @@ const STORAGE_KEY = "splitPct";
 /** @param {number} pct  Share of the width (excluding the bar) given to the slides. */
 function setSplit(pct) {
   const clamped = Math.min(MAX_PCT, Math.max(MIN_PCT, pct));
-  split.style.gridTemplateColumns = `${clamped}fr auto ${100 - clamped}fr`;
+  // CSS variables (not grid-template-columns directly), so the phone layout can ignore them.
+  split.style.setProperty("--slides", `${clamped}fr`);
+  split.style.setProperty("--timer", `${100 - clamped}fr`);
   divider.setAttribute("aria-valuenow", String(Math.round(clamped)));
   localStorage.setItem(STORAGE_KEY, String(clamped));
   return clamped;

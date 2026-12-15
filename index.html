@@ -38,39 +38,60 @@
       <!-- TIMER -->
       <div class="min-w-0 pt-12 px-6 ">
         <!-- Click the minutes or seconds to edit them (only while the timer isn't running) -->
-        <div id="display" class="flex items-center justify-center text-6xl font-mono tabular-nums py-4">
-          <input
-            id="minutes"
-            type="text"
-            inputmode="numeric"
-            maxlength="2"
-            aria-label="Minutes"
-            class="w-[2ch] text-right bg-transparent rounded outline-none not-read-only:hover:bg-white/60 focus:bg-white read-only:cursor-default"
-          >
-          <span>:</span>
-          <input
-            id="seconds"
-            type="text"
-            inputmode="numeric"
-            maxlength="2"
-            aria-label="Seconds"
-            class="w-[2ch] bg-transparent rounded outline-none not-read-only:hover:bg-white/60 focus:bg-white read-only:cursor-default"
-          >
+        <!-- Progress ring: drains as time runs down. Digits scale with the ring's width (cqw). -->
+        <div class="relative mx-auto w-full max-w-72 aspect-square flex items-center justify-center [container-type:inline-size]">
+          <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" fill="none" stroke-width="5" class="stroke-stone-200" />
+            <circle
+              id="ring"
+              cx="50" cy="50" r="45"
+              fill="none"
+              stroke-width="5"
+              stroke-linecap="round"
+              pathLength="100"
+              stroke-dasharray="100"
+              stroke-dashoffset="0"
+              class="stroke-amber-600 transition-[stroke-dashoffset] duration-300 ease-linear"
+            />
+          </svg>
+          <div id="display" class="relative flex items-center justify-center text-[20cqw] font-mono tabular-nums">
+            <input
+              id="minutes"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              aria-label="Minutes"
+              class="[field-sizing:content] min-w-[1ch] text-right bg-transparent rounded outline-none not-read-only:hover:bg-white/60 focus:bg-white read-only:cursor-default"
+            >
+            <span>:</span>
+            <input
+              id="seconds"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              aria-label="Seconds"
+              class="w-[2ch] bg-transparent rounded outline-none not-read-only:hover:bg-white/60 focus:bg-white read-only:cursor-default"
+            >
+          </div>
         </div>
-        <div class="pt-4 flex justify-around space-x-1">
-          <button id="startButton" class="flex-1 bg-indigo-600 text-white p-2 rounded">Start</button>
-          <button id="stopButton" class="flex-1 bg-rose-600 text-white p-2 rounded">Stop</button>
-          <button id="resetButton" class="flex-1 bg-slate-500 text-white p-2 rounded">Reset</button>
+        <div class="pt-6 flex justify-around space-x-1">
+          <button id="startButton" class="flex-1 bg-amber-300 hover:bg-amber-400 text-amber-950 hover:text-black font-medium p-2 rounded">Start</button>
+          <button id="stopButton" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-medium p-2 rounded">Stop</button>
+          <button id="resetButton" class="flex-1 border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium p-2 rounded">Reset</button>
         </div>
         <!-- ALARM SOUND: picking one plays a sample; ▶ replays it (click again to stop) -->
-        <div class="pt-4 flex items-center gap-2">
+        <div class="pt-6 flex items-center gap-2">
           <label for="soundSelect" class="text-md font-medium text-slate-700">Alarm</label>
-          <select id="soundSelect" class="flex-1 min-w-0 border rounded-lg p-1.5 bg-white hover:bg-slate-50">
-            <option value="sounds/alarm1.mp3">Alarm 1</option>
-            <option value="sounds/alarm2.mp3">Alarm 2</option>
-            <option value="sounds/alarm3.mp3">Alarm 3</option>
-            <option value="sounds/alarm4.mp3">Alarm 4</option>
-          </select>
+          <!-- Wrapper lets the caret icon sit on top of the select's right edge (inside the box) -->
+          <div class="relative flex-1 min-w-0">
+            <select id="soundSelect" class="appearance-none w-full border rounded-lg p-1.5 pr-8 bg-white hover:bg-slate-50">
+              <option value="sounds/alarm1.mp3">Alarm 1</option>
+              <option value="sounds/alarm2.mp3">Alarm 2</option>
+              <option value="sounds/alarm3.mp3">Alarm 3</option>
+              <option value="sounds/alarm4.mp3">Alarm 4</option>
+            </select>
+            <i class="ph-bold ph-caret-down pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-700"></i>
+          </div>
           <button id="previewButton" aria-label="Play sample" class="w-10 border rounded p-1.5 bg-white hover:bg-slate-50">
             <i class="ph-fill ph-play text-slate-600"></i>
           </button>
