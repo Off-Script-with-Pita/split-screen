@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Split Screen Slides</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="bg-amber-50">
+    <div id="split" class="h-screen p-8 grid grid-cols-[75fr_auto_25fr]">
+
+      <!-- IFRAME -->
+      <!-- Keeps the slide 16:9 and as large as fits, so Google doesn't letterbox it in black -->
+      <div class="min-w-0 flex items-start justify-center [container-type:size]">
+        <iframe
+          id="slides"
+          src="https://docs.google.com/presentation/d/e/2PACX-1vTxDiHXKldft_izk5fu_yd64esDw_RV2yGy2xiOJfcNvYGP_woj7Ghe9g5G7ius7R4IT9XQu0s2kHNx/pubembed?start=false&loop=true&delayms=30000&rm=minimal"
+          frameborder="0" allowfullscreen="true"
+          class="aspect-video w-[min(100cqw,100cqh*16/9)]"
+          ></iframe>
+      </div>
+
+      <!-- DRAG BAR -->
+      <div
+        id="divider"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize slides and timer"
+        tabindex="0"
+        title="Drag to resize · double-click to reset"
+        class="group w-4 cursor-col-resize touch-none select-none flex items-center justify-center outline-none"
+      >
+        <div class="w-1 h-16 rounded-full bg-slate-300 group-hover:bg-slate-500 group-focus-visible:bg-blue-500"></div>
+      </div>
+
+      <!-- TIMER -->
+      <div class="min-w-0 pt-12 px-6 ">
+        <!-- Click the minutes or seconds to edit them (only while the timer isn't running) -->
+        <div id="display" class="flex items-center justify-center text-6xl font-mono tabular-nums py-4">
+          <input
+            id="minutes"
+            type="text"
+            inputmode="numeric"
+            maxlength="2"
+            aria-label="Minutes"
+            class="w-[2ch] text-right bg-transparent rounded outline-none not-read-only:hover:bg-white/60 focus:bg-white read-only:cursor-default"
+          >
+          <span>:</span>
+          <input
+            id="seconds"
+            type="text"
+            inputmode="numeric"
+            maxlength="2"
+            aria-label="Seconds"
+            class="w-[2ch] bg-transparent rounded outline-none not-read-only:hover:bg-white/60 focus:bg-white read-only:cursor-default"
+          >
+        </div>
+        <div class="pt-4 flex justify-around space-x-1">
+          <button id="startButton" class="flex-1 bg-indigo-600 text-white p-2 rounded">Start</button>
+          <button id="stopButton" class="flex-1 bg-rose-600 text-white p-2 rounded">Stop</button>
+          <button id="resetButton" class="flex-1 bg-slate-500 text-white p-2 rounded">Reset</button>
+        </div>
+        <!-- ALARM SOUND: picking one plays a sample; ▶ replays it (click again to stop) -->
+        <div class="pt-4 flex items-center gap-2">
+          <label for="soundSelect" class="text-md font-medium text-slate-700">Alarm</label>
+          <select id="soundSelect" class="flex-1 min-w-0 border rounded-lg p-1.5 bg-white hover:bg-slate-50">
+            <option value="sounds/alarm1.mp3">Alarm 1</option>
+            <option value="sounds/alarm2.mp3">Alarm 2</option>
+            <option value="sounds/alarm3.mp3">Alarm 3</option>
+            <option value="sounds/alarm4.mp3">Alarm 4</option>
+          </select>
+          <button id="previewButton" aria-label="Play sample" class="w-10 border rounded p-1.5 bg-white hover:bg-slate-50">
+            <i class="ph-fill ph-play text-slate-600"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
+
