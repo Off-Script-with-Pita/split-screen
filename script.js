@@ -15,12 +15,26 @@ let pausedRemaining = null;
 /** @type {number | null} */
 let intervalId = null;
 
-/** Show a duration in the minutes/seconds fields. @param {number} ms */
-function showTime(ms) {
+/** Split a duration into display parts. @param {number} ms */
+function timeParts(ms) {
   // Round up so a 60s timer shows 1:00 at the start and 0:00 only at the end.
   const totalSec = Math.max(0, Math.ceil(ms / 1000));
-  minutesInput.value = String(Math.floor(totalSec / 60));
-  secondsInput.value = String(totalSec % 60).padStart(2, "0");
+  return { m: String(Math.floor(totalSec / 60)), s: String(totalSec % 60).padStart(2, "0") };
+}
+
+/** Show a duration in the minutes/seconds fields. @param {number} ms */
+function showTime(ms) {
+  const { m, s } = timeParts(ms);
+  minutesInput.value = m;
+  secondsInput.value = s;
+}
+
+// ---- Tab title ----
+const baseTitle = document.title;
+
+/** Put text in front of the page title, or restore it when called with nothing. @param {string} [prefix] */
+function setTitle(prefix) {
+  document.title = prefix ? `${prefix} – ${baseTitle}` : baseTitle;
 }
 
 /** Read the duration typed into the fields. Seconds over 59 roll over (90s = 1:30). */
@@ -49,11 +63,14 @@ function setEditable(editable) {
 function tick() {
   const remaining = endTime - Date.now();
   showTime(remaining);
+  const { m, s } = timeParts(remaining);
+  setTitle(`${m}:${s}`);
   setRing(setMs > 0 ? remaining / setMs : 0);
   if (remaining <= 0) {
     stopInterval();
     pausedRemaining = null;
     setEditable(true);
+    setTitle("⏰ Time's up");
     playAlarm(true); // keeps ringing until Stop is pressed
   }
 }
@@ -145,6 +162,8 @@ stopButton.addEventListener("click", () => {
   if (intervalId === null) return;
   pausedRemaining = endTime - Date.now();
   stopInterval();
+  const { m, s } = timeParts(pausedRemaining);
+  setTitle(`⏸ ${m}:${s}`);
   setEditable(true);
 });
 
@@ -155,6 +174,7 @@ resetButton.addEventListener("click", () => {
   setEditable(true);
   showTime(setMs);
   setRing(1);
+  setTitle();
 });
 
 for (const field of [minutesInput, secondsInput]) {
@@ -165,6 +185,7 @@ for (const field of [minutesInput, secondsInput]) {
     field.value = field.value.replace(/\D/g, ""); // digits only
     pausedRemaining = null; // editing a paused timer starts fresh from the new value
     setRing(1);
+    setTitle();
   });
   // Tidy up when leaving a field: pad seconds, roll 90s over to 1:30.
   field.addEventListener("blur", () => {
@@ -198,6 +219,7 @@ for (const field of [minutesInput, secondsInput]) {
       showTime(totalSec * 1000);
       pausedRemaining = null; // same as typing: a paused timer starts fresh from the new value
       setRing(1);
+      setTitle();
       field.setSelectionRange(field.value.length, field.value.length); // cursor at the end, no highlight
     }
   });
