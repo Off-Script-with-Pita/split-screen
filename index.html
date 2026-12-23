@@ -6,7 +6,8 @@
     <title>Split Screen Slides</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
-    <script src="script.js" defer></script>
+    <script src="timer.js" defer></script>
+    <script src="input.js" defer></script>
   </head>
   <body class="bg-amber-50">
     <!-- Phones: one column, timer on top. md (768px+): slides | drag bar | timer.
@@ -15,12 +16,23 @@
 
       <!-- IFRAME -->
       <!-- Keeps the slide 16:9 and as large as fits, so Google doesn't letterbox it in black -->
-      <div class="min-w-0 flex items-start justify-center md:[container-type:size]">
+       
+      <div class="min-w-0 flex flex-col justify-start justify-center md:[container-type:size]">
+        <div id="urlForm" class="pt-6 flex flex-col justify-center gap-2">
+          <label for="urlInput" class="text-md font-medium text-slate-700">Google slides link</label>
+          <input 
+            type="text" 
+            id="urlInput" 
+            class="appearance-none max-w-xl w-full border rounded-lg p-1.5 pr-8 bg-white hover:bg-slate-50"
+            placeholder="Paste the url for your published slides here"
+            value="https://docs.google.com/presentation/d/e/2PACX-1vTxDiHXKldft_izk5fu_yd64esDw_RV2yGy2xiOJfcNvYGP_woj7Ghe9g5G7ius7R4IT9XQu0s2kHNx/pubembed?start=false&loop=true&delayms=30000&rm=minimal" 
+          />
+        </div>
         <iframe
           id="slides"
-          src="https://docs.google.com/presentation/d/e/2PACX-1vTxDiHXKldft_izk5fu_yd64esDw_RV2yGy2xiOJfcNvYGP_woj7Ghe9g5G7ius7R4IT9XQu0s2kHNx/pubembed?start=false&loop=true&delayms=30000&rm=minimal"
+          src=""
           frameborder="0" allowfullscreen="true"
-          class="aspect-video w-full md:w-[min(100cqw,100cqh*16/9)]"
+          class="hidden aspect-video w-full md:w-[min(100cqw,100cqh*16/9)]"
           ></iframe>
       </div>
 
