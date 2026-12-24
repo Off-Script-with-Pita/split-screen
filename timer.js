@@ -291,3 +291,19 @@ divider.addEventListener("keydown", (e) => {
   else return;
   e.preventDefault();
 });
+
+// ---- Toggle visibility of timer and drag bar ----
+const timerPanel = /** @type {HTMLDivElement} */ (document.getElementById("timer"));
+const toggleTimer = /** @type {HTMLButtonElement} */ (document.getElementById("toggleTimer"));
+
+/** @param {boolean} visible */
+function setTimerVisible(visible) {
+  timerPanel.style.display = visible ? "" : "none";
+  divider.style.display = visible ? "" : "none";
+  split.style.gridTemplateColumns = visible ? "" : "1fr";
+  toggleTimer.textContent = visible ? "Hide timer" : "Show timer";
+}
+
+toggleTimer.addEventListener("click", () => {
+  setTimerVisible(timerPanel.style.display === "none");
+});

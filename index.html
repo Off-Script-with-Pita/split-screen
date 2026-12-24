@@ -33,7 +33,14 @@
           src=""
           frameborder="0" allowfullscreen="true"
           class="hidden aspect-video w-full md:w-[min(100cqw,100cqh*16/9)]"
+          allowfullscreen="true" 
+          mozallowfullscreen="true" 
+          webkitallowfullscreen="true"
           ></iframe>
+
+          <button id="toggleTimer" class="fixed bottom-4 right-4 border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium p-2 rounded">
+            Hide timer
+          </button>
       </div>
 
       <!-- DRAG BAR -->
@@ -50,7 +57,7 @@
       </div>
 
       <!-- TIMER -->
-      <div class="min-w-0 order-first md:order-none pt-6 lg:pt-12 lg:px-2 m-4">
+      <div id="timer" class="min-w-0 order-first md:order-none pt-6 lg:pt-12 lg:px-2 m-4">
         <!-- Click the minutes or seconds to edit them (only while the timer isn't running) -->
         <!-- Progress ring: drains as time runs down. Digits scale with the ring's width (cqw). -->
         <div class="relative mx-auto w-full max-w-56 md:max-w-72 aspect-square flex items-center justify-center [container-type:inline-size]">
@@ -115,4 +122,3 @@
 
   </body>
 </html>
-
